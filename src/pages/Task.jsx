@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import { backendClient } from "../client/backendClient";
 import { useNavigate, useLocation } from "react-router-dom";
+import FormSection from "../components/Form";
 
 function TaskPage() {
   // state inputs for navigation & tasks data
@@ -166,7 +167,58 @@ function TaskPage() {
           <h1 className="task-header">Tasks Details</h1>
         </div>
 
-        <form
+        <FormSection
+          containerClass="task-details flex flex-col my-5 gap-2 items-center"
+          id="task-details"
+          onSubmit={handleSubmit}
+          submitLabel={editTask ? "Update Task" : "Create Task"}
+          cancelHandler={() => navigate("/projects")}
+          cancelLabel="Cancel"
+          fields={[
+            {
+              type: "text",
+              name: "title",
+              label: "Task Title",
+              value: title,
+              placeholder: "Enter Task Title",
+              onChange: (e) => setTitle(e.target.value),
+              required: true,
+              minLength: 3,
+            },
+            {
+              type: "textarea",
+              name: "description",
+              label: "Task Description",
+              value: description,
+              placeholder: "Task Descritpion",
+              onChange: (e) => setDescription(e.target.value),
+              required: true,
+              minLength: 5,
+              className: "task-des"
+            },
+            {
+              type: "select",
+              name: "status",
+              label: "Status",
+              value: taskStatus,
+              onChange: (e) => setTaskStatus(e.target.value),
+              options: ["To Do", "In Progress", "Done"],
+              // required: true,
+              className: "task-sel",
+            },
+            {
+              type: "date",
+              name: "dueDate",
+              label: "Due Date",
+              value: taskDueDate,
+              onChange: (e) => setTaskDueDate(e.target.value),
+              // required: true,
+              className: "proj-date",
+            },
+          ]}
+        />
+
+        {/* <form
           className="task-details flex flex-col my-5 gap-2 items-center"
           onSubmit={handleSubmit}
         >
@@ -221,7 +273,7 @@ function TaskPage() {
               Cancel
             </button>
           </div>
-        </form>
+        </form> */}
         <hr />
 
         <div className="task-display-container">

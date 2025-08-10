@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { backendClient } from "../client/backendClient";
 import InviteButton from "../components/InviteButton";
 import { useNavigate } from "react-router-dom";
+import FormSection from "../components/Form";
 // import LogOutButton from "../components/LogOutButton";
 // import AddButton from "../components/AddButton";
 
@@ -175,7 +176,56 @@ function ProjectPage() {
           <h1 className="proj-header">Project Details</h1>
         </div>
 
-        <form
+        <FormSection
+          containerClass="proj-details flex flex-col my-5 gap-2 items-center"
+          id="proj-details"
+          onSubmit={handleSubmit}
+          submitLabel={editProj ? "Update Project" : "Create Project"}
+          fields={[
+            {
+              type: "text",
+              name: "name",
+              label: "Project Name",
+              value: name,
+              placeholder: "Project Name",
+              onChange: (e) => setName(e.target.value),
+              required: true,
+              minLength: 3,
+            },
+            {
+              type: "textarea",
+              name: "description",
+              label: "Project Description",
+              value: description,
+              placeholder: "Project Descritpion",
+              onChange: (e) => setDescription(e.target.value),
+              required: true,
+              minLength: 8,
+              className: "proj-des"
+            },
+            {
+              type: "select",
+              name: "status",
+              label: "Status",
+              value: projStatus,
+              onChange: (e) => setProjStatus(e.target.value),
+              options: ["Discovery", "In Progress", "Completed"],
+              // required: true,
+              className: "proj-sel",
+            },
+            {
+              type: "date",
+              name: "dueDate",
+              label: "Due Date",
+              value: projDueDate,
+              onChange: (e) => setProjDueDate(e.target.value),
+              // required: true,
+              className: "proj-date",
+            },
+          ]}
+        />
+
+        {/* <form
           className="proj-details flex flex-col my-5 gap-2 items-center"
           id="proj-details"
           onSubmit={handleSubmit}
@@ -223,7 +273,7 @@ function ProjectPage() {
               id="proj-submit-btn"
             />
           </div>
-        </form>
+        </form> */}
         <hr />
 
         <div className="proj-display-container">
@@ -303,16 +353,17 @@ function ProjectPage() {
                     </div>
                     <hr />
                     <div className="proj-task-container">
-
                       {/* checks for task array w/ optional chaining to minimize runtime errors  */}
                       {proj.tasks?.length > 0 && (
                         <div className="proj-tasks-info">
-                          <h4><button
-                            className="toggle-task-view"
-                            onClick={() => setShowTasks(!showTasks)}
-                          >
-                            {showTasks ? "Hide Tasks" : "Show Tasks"}
-                          </button></h4>
+                          <h4>
+                            <button
+                              className="toggle-task-view"
+                              onClick={() => setShowTasks(!showTasks)}
+                            >
+                              {showTasks ? "Hide Tasks" : "Show Tasks"}
+                            </button>
+                          </h4>
                           {showTasks && (
                             <ul>
                               {/* map (iterate) over each array & return each task array*/}

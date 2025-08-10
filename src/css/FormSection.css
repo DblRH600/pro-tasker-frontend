@@ -1,0 +1,15 @@
+/* styliing the from buttons */
+
+.proj-submit-btn input[type="submit"] {
+  background-color: #00ffff;
+  color: black;
+  font-weight: bold;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.proj-submit-btn input[type="submit"]:hover {
+  background-color: #00c4cc;
+}
